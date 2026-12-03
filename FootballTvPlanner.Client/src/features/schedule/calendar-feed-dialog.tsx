@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useLocation } from 'react-router';
 import { CalendarSync, Copy } from 'lucide-react';
 import { toast } from 'sonner';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
@@ -46,6 +47,13 @@ export function CalendarFeedDialog({
     className,
 }: CalendarFeedDialogProps) {
     const [open, setOpen] = useState(false);
+    const { key: locationKey } = useLocation();
+    const [prevLocationKey, setPrevLocationKey] = useState(locationKey);
+
+    if (locationKey !== prevLocationKey) {
+        setPrevLocationKey(locationKey);
+        setOpen(false);
+    }
 
     const {
         data: feed,
