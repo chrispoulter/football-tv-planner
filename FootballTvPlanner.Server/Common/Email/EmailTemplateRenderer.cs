@@ -5,7 +5,7 @@ using Fluid;
 
 namespace FootballTvPlanner.Server.Common.Email;
 
-public class EmailTemplateRenderer
+public class EmailTemplateRenderer(Assembly templatesAssembly)
 {
     private static readonly FluidParser Parser = new();
 
@@ -18,9 +18,9 @@ public class EmailTemplateRenderer
         return await fluidTemplate.RenderAsync(context, HtmlEncoder.Default);
     }
 
-    private static IFluidTemplate ParseTemplate(string template)
+    private IFluidTemplate ParseTemplate(string template)
     {
-        using var stream = Assembly.GetEntryAssembly()?.GetManifestResourceStream(template)
+        using var stream = templatesAssembly.GetManifestResourceStream(template)
             ?? throw new InvalidOperationException($"Email template {template} was not found.");
 
         using var reader = new StreamReader(stream);

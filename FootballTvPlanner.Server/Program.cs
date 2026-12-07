@@ -18,7 +18,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.AddServiceDefaults(serviceVersion);
 
 builder.AddNpgsqlDbContext<FootballTvPlannerDbContext>(connectionName: "Database");
-builder.AddEmailServices(connectionName: "Mail");
+builder.AddEmailServices(connectionName: "Mail", templatesAssembly: assembly);
 builder.AddMessaging(assembly);
 
 builder.Services.AddValidatorsFromAssembly(assembly);

@@ -1,10 +1,13 @@
-﻿namespace FootballTvPlanner.Server.Common.Email;
+﻿using System.Reflection;
+
+namespace FootballTvPlanner.Server.Common.Email;
 
 public static class EmailExtensions
 {
     public static IHostApplicationBuilder AddEmailServices(
         this IHostApplicationBuilder builder,
-        string connectionName
+        string connectionName,
+        Assembly templatesAssembly
     )
     {
         var connectionString = builder.Configuration.GetConnectionString(connectionName);
@@ -20,7 +23,7 @@ public static class EmailExtensions
                 }
             });
 
-        builder.Services.AddSingleton<EmailTemplateRenderer>();
+        builder.Services.AddSingleton(new EmailTemplateRenderer(templatesAssembly));
         builder.Services.AddSingleton<EmailMetrics>();
         builder.Services.AddSingleton<EmailRateLimiter>();
         builder.Services.AddScoped<IEmailService, EmailService>();
