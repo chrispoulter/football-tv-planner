@@ -28,6 +28,7 @@ public static class MessagingExtensions
                 })
         );
 
+        builder.Services.AddRebusHandler<RetryMessageHandler>();
         builder.Services.AutoRegisterHandlersFromAssembly(handlersAssembly);
 
         builder
