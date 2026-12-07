@@ -1,5 +1,5 @@
-using FootballTvPlanner.Server.Common.Infrastructure;
-using FootballTvPlanner.Server.Common.Validation;
+using FootballTvPlanner.Common.Infrastructure;
+using FootballTvPlanner.Common.Validation;
 using Rebus.Bus;
 
 namespace FootballTvPlanner.Server.Features.Account.ForgotPassword;

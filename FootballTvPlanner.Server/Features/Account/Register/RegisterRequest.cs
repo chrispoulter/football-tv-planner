@@ -1,6 +1,6 @@
 using FluentValidation;
+using FootballTvPlanner.Common.Validation;
 using FootballTvPlanner.Data.Users;
-using FootballTvPlanner.Server.Common.Validation;
 
 namespace FootballTvPlanner.Server.Features.Account.Register;
 

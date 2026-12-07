@@ -1,5 +1,5 @@
+using FootballTvPlanner.Common.Email;
 using FootballTvPlanner.Data.Users;
-using FootballTvPlanner.Server.Common.Email;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.Extensions.Options;

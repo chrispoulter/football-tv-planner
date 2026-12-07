@@ -1,5 +1,5 @@
 using FluentValidation;
-using FootballTvPlanner.Server.Common.Validation;
+using FootballTvPlanner.Common.Validation;
 
 namespace FootballTvPlanner.Server.Features.Account.ForgotPassword;
 

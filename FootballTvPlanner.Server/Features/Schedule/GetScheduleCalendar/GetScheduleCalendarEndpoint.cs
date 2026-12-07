@@ -1,5 +1,5 @@
+using FootballTvPlanner.Common.Infrastructure;
 using FootballTvPlanner.Data;
-using FootballTvPlanner.Server.Common.Infrastructure;
 using FootballTvPlanner.Server.Features.Fixtures;
 using Microsoft.EntityFrameworkCore;
 

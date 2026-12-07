@@ -20,6 +20,7 @@ RUN npm run build
 FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 WORKDIR /src
 COPY ["FootballTvPlanner.Server/FootballTvPlanner.Server.csproj", "FootballTvPlanner.Server/"]
+COPY ["FootballTvPlanner.Common/FootballTvPlanner.Common.csproj", "FootballTvPlanner.Common/"]
 COPY ["FootballTvPlanner.Data/FootballTvPlanner.Data.csproj", "FootballTvPlanner.Data/"]
 COPY ["FootballTvPlanner.ServiceDefaults/FootballTvPlanner.ServiceDefaults.csproj", "FootballTvPlanner.ServiceDefaults/"]
 RUN dotnet restore "./FootballTvPlanner.Server/FootballTvPlanner.Server.csproj" -r linux-x64 /p:PublishReadyToRun=true

@@ -1,6 +1,6 @@
+using FootballTvPlanner.Common.Caching;
+using FootballTvPlanner.Common.Infrastructure;
 using FootballTvPlanner.Data;
-using FootballTvPlanner.Server.Common.Caching;
-using FootballTvPlanner.Server.Common.Infrastructure;
 using Microsoft.EntityFrameworkCore;
 
 namespace FootballTvPlanner.Server.Features.Fixtures.GetChannels;

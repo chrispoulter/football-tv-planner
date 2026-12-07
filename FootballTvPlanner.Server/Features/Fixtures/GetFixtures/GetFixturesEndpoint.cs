@@ -1,8 +1,8 @@
+using FootballTvPlanner.Common.Authentication;
+using FootballTvPlanner.Common.Caching;
+using FootballTvPlanner.Common.Infrastructure;
+using FootballTvPlanner.Common.Validation;
 using FootballTvPlanner.Data;
-using FootballTvPlanner.Server.Common.Authentication;
-using FootballTvPlanner.Server.Common.Caching;
-using FootballTvPlanner.Server.Common.Infrastructure;
-using FootballTvPlanner.Server.Common.Validation;
 using Microsoft.EntityFrameworkCore;
 
 namespace FootballTvPlanner.Server.Features.Fixtures.GetFixtures;

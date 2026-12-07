@@ -1,6 +1,6 @@
+using FootballTvPlanner.Common.Authentication;
+using FootballTvPlanner.Common.Infrastructure;
 using FootballTvPlanner.Data;
-using FootballTvPlanner.Server.Common.Authentication;
-using FootballTvPlanner.Server.Common.Infrastructure;
 using Microsoft.EntityFrameworkCore;
 
 namespace FootballTvPlanner.Server.Features.Schedule.ResetCalendarFeed;

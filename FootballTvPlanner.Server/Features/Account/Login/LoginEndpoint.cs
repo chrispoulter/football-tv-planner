@@ -1,6 +1,6 @@
+using FootballTvPlanner.Common.Infrastructure;
+using FootballTvPlanner.Common.Validation;
 using FootballTvPlanner.Data.Users;
-using FootballTvPlanner.Server.Common.Infrastructure;
-using FootballTvPlanner.Server.Common.Validation;
 using Microsoft.AspNetCore.Identity;
 
 namespace FootballTvPlanner.Server.Features.Account.Login;

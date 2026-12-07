@@ -1,13 +1,13 @@
 using System.Reflection;
 using FluentValidation;
+using FootballTvPlanner.Common.Authentication;
+using FootballTvPlanner.Common.Caching;
+using FootballTvPlanner.Common.Email;
+using FootballTvPlanner.Common.Infrastructure;
+using FootballTvPlanner.Common.Messaging;
+using FootballTvPlanner.Common.RateLimiting;
 using FootballTvPlanner.Data;
 using FootballTvPlanner.Data.Users;
-using FootballTvPlanner.Server.Common.Authentication;
-using FootballTvPlanner.Server.Common.Caching;
-using FootballTvPlanner.Server.Common.Email;
-using FootballTvPlanner.Server.Common.Infrastructure;
-using FootballTvPlanner.Server.Common.Messaging;
-using FootballTvPlanner.Server.Common.RateLimiting;
 using FootballTvPlanner.Server.Features;
 
 var assembly = Assembly.GetExecutingAssembly();
@@ -18,7 +18,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.AddServiceDefaults(serviceVersion);
 
 builder.AddNpgsqlDbContext<FootballTvPlannerDbContext>(connectionName: "Database");
-builder.AddEmailServices(connectionName: "Mail");
+builder.AddEmailServices(connectionName: "Mail", templatesAssembly: assembly);
 builder.AddMessaging(assembly);
 
 builder.Services.AddValidatorsFromAssembly(assembly);

@@ -1,7 +1,7 @@
 using System.Security.Claims;
+using FootballTvPlanner.Common.Authentication;
+using FootballTvPlanner.Common.Infrastructure;
 using FootballTvPlanner.Data.Users;
-using FootballTvPlanner.Server.Common.Authentication;
-using FootballTvPlanner.Server.Common.Infrastructure;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Identity;
 
