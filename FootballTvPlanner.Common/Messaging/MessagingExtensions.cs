@@ -9,16 +9,16 @@ namespace FootballTvPlanner.Common.Messaging;
 
 public static class MessagingExtensions
 {
-    private const string InputQueueName = "football-tv-planner";
-
     public static IHostApplicationBuilder AddMessaging(
         this IHostApplicationBuilder builder,
         Assembly handlersAssembly
     )
     {
+        var inputQueueName = builder.Environment.ApplicationName;
+
         builder.Services.AddRebus(configure =>
             configure
-                .Transport(t => t.UseInMemoryTransport(new InMemNetwork(), InputQueueName))
+                .Transport(t => t.UseInMemoryTransport(new InMemNetwork(), inputQueueName))
                 .Timeouts(t => t.StoreInMemory())
                 .Options(o =>
                 {
