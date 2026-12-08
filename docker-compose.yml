@@ -11,6 +11,8 @@ services:
       ConnectionStrings__Mail: Endpoint=smtp://host.docker.internal:1025
       Email__SiteUrl: http://localhost:5257
       Email__FromAddress: football-tv-planner@chrispoulter.com
+      Authentication__Google__ClientId: ${GOOGLE_CLIENT_ID:-your-google-client-id}
+      Authentication__Google__ClientSecret: ${GOOGLE_CLIENT_SECRET:-your-google-client-secret}
       # VITE_FEATURE_X: ${VITE_FEATURE_X:-}
       Logging__Console__FormatterName: json
       Logging__LogLevel__Microsoft.EntityFrameworkCore: Warning
