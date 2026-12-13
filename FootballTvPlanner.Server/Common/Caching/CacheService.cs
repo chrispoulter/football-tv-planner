@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using Microsoft.Extensions.Caching.Hybrid;
 using Microsoft.Extensions.Options;
 
@@ -35,12 +36,21 @@ public class CacheService : ICacheService
         string? policyName = null,
         IEnumerable<string>? tags = null,
         CancellationToken cancellationToken = default
-    ) =>
-        _cache.GetOrCreateAsync(
+    )
+    {
+        var parentActivity = Activity.Current;
+
+        return _cache.GetOrCreateAsync(
             key,
-            factory,
+            (parentActivity, factory),
+            static async (state, token) =>
+            {
+                Activity.Current ??= state.parentActivity;
+                return await state.factory(token);
+            },
             options: policyName is null ? null : _entryOptions.GetValueOrDefault(policyName),
             tags,
             cancellationToken
         );
+    }
 }
