@@ -1,8 +1,7 @@
-using FootballTvPlanner.FixtureSync.Providers;
 using FootballTvPlanner.FixtureSync.Providers.Mock;
 using FootballTvPlanner.FixtureSync.Providers.Web;
 
-namespace FootballTvPlanner.FixtureSync;
+namespace FootballTvPlanner.FixtureSync.Providers;
 
 public static class FixtureProviderExtensions
 {
@@ -26,8 +25,7 @@ public static class FixtureProviderExtensions
                 builder
                     .Services.AddOptions<WebSettings>()
                     .Bind(builder.Configuration.GetSection(WebSettings.SectionName));
-                builder.Services.AddHttpClient(WebFixtureProvider.HttpClientName);
-                builder.Services.AddSingleton<IFixtureProvider, WebFixtureProvider>();
+                builder.Services.AddHttpClient<IFixtureProvider, WebFixtureProvider>();
                 break;
 
             default:

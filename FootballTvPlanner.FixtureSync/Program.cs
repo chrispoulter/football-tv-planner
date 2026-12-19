@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.Reflection;
 using FootballTvPlanner.Data;
 using FootballTvPlanner.FixtureSync;
+using FootballTvPlanner.FixtureSync.Providers;
 
 var serviceVersion = Assembly.GetExecutingAssembly().GetSemVerShortSha();
 
