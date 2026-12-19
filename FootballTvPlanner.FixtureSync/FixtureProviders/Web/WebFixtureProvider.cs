@@ -4,7 +4,7 @@ using AngleSharp.Dom;
 using AngleSharp.Html.Parser;
 using Microsoft.Extensions.Options;
 
-namespace FootballTvPlanner.FixtureSync.Providers.Web;
+namespace FootballTvPlanner.FixtureSync.FixtureProviders.Web;
 
 public partial class WebFixtureProvider(
     HttpClient httpClient,

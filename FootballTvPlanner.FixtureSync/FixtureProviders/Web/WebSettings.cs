@@ -1,4 +1,4 @@
-namespace FootballTvPlanner.FixtureSync.Providers.Web;
+namespace FootballTvPlanner.FixtureSync.FixtureProviders.Web;
 
 public class WebSettings
 {

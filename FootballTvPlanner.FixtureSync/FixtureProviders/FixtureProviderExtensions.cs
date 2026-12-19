@@ -1,7 +1,7 @@
-using FootballTvPlanner.FixtureSync.Providers.Mock;
-using FootballTvPlanner.FixtureSync.Providers.Web;
+using FootballTvPlanner.FixtureSync.FixtureProviders.Mock;
+using FootballTvPlanner.FixtureSync.FixtureProviders.Web;
 
-namespace FootballTvPlanner.FixtureSync.Providers;
+namespace FootballTvPlanner.FixtureSync.FixtureProviders;
 
 public static class FixtureProviderExtensions
 {
