@@ -104,7 +104,7 @@ public partial class WebFixtureProvider(
         }
 
         return new ProviderFixture(
-            ExternalId: $"web-{date:yyyyMMdd}-{Slug(home)}-{Slug(away)}",
+            ExternalId: $"{date:yyyyMMdd}-{Slug(home)}-{Slug(away)}",
             Competition: competitionText,
             HomeTeam: home,
             AwayTeam: away,

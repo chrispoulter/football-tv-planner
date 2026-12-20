@@ -33,7 +33,7 @@ public class MockFixtureProvider(IOptions<MockSettings> settings, TimeProvider t
 
                     fixtures.Add(
                         new ProviderFixture(
-                            ExternalId: $"mock-{competition.Name}-{date:yyyyMMdd}-{time:HHmm}",
+                            ExternalId: $"{competition.Name}-{date:yyyyMMdd}-{time:HHmm}",
                             Competition: competition.Name,
                             HomeTeam: teams[0],
                             AwayTeam: teams[1],
