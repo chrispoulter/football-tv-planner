@@ -4,16 +4,14 @@ using AngleSharp.Dom;
 using AngleSharp.Html.Parser;
 using Microsoft.Extensions.Options;
 
-namespace FootballTvPlanner.FixtureSync.Providers.Web;
+namespace FootballTvPlanner.FixtureSync.FixtureProviders.Web;
 
 public partial class WebFixtureProvider(
-    IHttpClientFactory httpClientFactory,
+    HttpClient httpClient,
     IOptions<WebSettings> settings,
     ILogger<WebFixtureProvider> logger
 ) : IFixtureProvider
 {
-    public const string HttpClientName = "Web";
-
     private static readonly string[] Annotations = ["(joins match in progress)"];
 
     private readonly WebSettings _settings = settings.Value;
@@ -24,7 +22,6 @@ public partial class WebFixtureProvider(
         CancellationToken cancellationToken = default
     )
     {
-        var httpClient = httpClientFactory.CreateClient(HttpClientName);
         var html = await httpClient.GetStringAsync(_settings.Url, cancellationToken);
 
         var document = await new HtmlParser().ParseDocumentAsync(html, cancellationToken);

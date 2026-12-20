@@ -4,7 +4,7 @@ using FootballTvPlanner.Data.Channels;
 using FootballTvPlanner.Data.Competitions;
 using FootballTvPlanner.Data.Fixtures;
 using FootballTvPlanner.Data.Teams;
-using FootballTvPlanner.FixtureSync.Providers;
+using FootballTvPlanner.FixtureSync.FixtureProviders;
 using Microsoft.EntityFrameworkCore;
 
 namespace FootballTvPlanner.FixtureSync;

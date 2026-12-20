@@ -1,4 +1,4 @@
-namespace FootballTvPlanner.FixtureSync.Providers;
+namespace FootballTvPlanner.FixtureSync.FixtureProviders;
 
 public record ProviderFixture(
     string ExternalId,

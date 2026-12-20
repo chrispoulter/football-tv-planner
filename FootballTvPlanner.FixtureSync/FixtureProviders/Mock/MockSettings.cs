@@ -1,4 +1,4 @@
-namespace FootballTvPlanner.FixtureSync.Providers.Mock;
+namespace FootballTvPlanner.FixtureSync.FixtureProviders.Mock;
 
 public class MockSettings
 {
