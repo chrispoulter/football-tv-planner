@@ -30,16 +30,6 @@ public partial class _20261220085609_SimplifyFixtureExternalId : Migration
             oldClrType: typeof(string),
             oldType: "text"
         );
-
-        migrationBuilder.AlterColumn<string>(
-            name: "ExternalId",
-            table: "Fixtures",
-            type: "character varying(200)",
-            maxLength: 200,
-            nullable: false,
-            oldClrType: typeof(string),
-            oldType: "text"
-        );
     }
 
     /// <inheritdoc />
@@ -53,16 +43,6 @@ public partial class _20261220085609_SimplifyFixtureExternalId : Migration
             oldClrType: typeof(string),
             oldType: "character varying(50)",
             oldMaxLength: 50
-        );
-
-        migrationBuilder.AlterColumn<string>(
-            name: "ExternalId",
-            table: "Fixtures",
-            type: "text",
-            nullable: false,
-            oldClrType: typeof(string),
-            oldType: "character varying(200)",
-            oldMaxLength: 200
         );
 
         migrationBuilder.Sql(

@@ -105,8 +105,7 @@ partial class FootballTvPlannerDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("ExternalId")
                     .IsRequired()
-                    .HasMaxLength(200)
-                    .HasColumnType("character varying(200)");
+                    .HasColumnType("text");
 
                 b.Property<Guid>("HomeTeamId")
                     .HasColumnType("uuid");
