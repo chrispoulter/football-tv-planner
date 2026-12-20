@@ -10,7 +10,7 @@ public class FixtureConfiguration : IEntityTypeConfiguration<Fixture>
     {
         builder.Property(f => f.Id).HasDefaultValueSql("gen_random_uuid()").ValueGeneratedOnAdd();
 
-        builder.Property(f => f.Source).IsRequired();
+        builder.Property(f => f.Source).HasMaxLength(50).IsRequired();
         builder.Property(f => f.ExternalId).IsRequired();
         builder.Property(f => f.CompetitionId);
         builder.Property(f => f.HomeTeamId);

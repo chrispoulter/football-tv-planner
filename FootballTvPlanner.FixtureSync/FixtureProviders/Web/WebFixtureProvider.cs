@@ -16,7 +16,7 @@ public partial class WebFixtureProvider(
 
     private readonly WebSettings _settings = settings.Value;
 
-    public string Source => "Web";
+    public string Source => "web";
 
     public async Task<IReadOnlyList<ProviderFixture>> GetFixturesAsync(
         CancellationToken cancellationToken = default
@@ -104,7 +104,7 @@ public partial class WebFixtureProvider(
         }
 
         return new ProviderFixture(
-            ExternalId: $"web-{date:yyyyMMdd}-{Slug(home)}-{Slug(away)}",
+            ExternalId: $"{date:yyyyMMdd}-{Slug(home)}-{Slug(away)}",
             Competition: competitionText,
             HomeTeam: home,
             AwayTeam: away,
