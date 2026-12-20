@@ -15,6 +15,9 @@ public partial class _20261220085609_SimplifyFixtureExternalId : Migration
             UPDATE "Fixtures"
             SET "ExternalId" = substr("ExternalId", length("Source") + 2)
             WHERE starts_with("ExternalId", lower("Source") || '-');
+
+            UPDATE "Fixtures"
+            SET "Source" = lower("Source");
             """
         );
 
@@ -65,7 +68,8 @@ public partial class _20261220085609_SimplifyFixtureExternalId : Migration
         migrationBuilder.Sql(
             """
             UPDATE "Fixtures"
-            SET "ExternalId" = lower("Source") || '-' || "ExternalId";
+            SET "Source" = initcap("Source"),
+                "ExternalId" = lower("Source") || '-' || "ExternalId";
             """
         );
     }

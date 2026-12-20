@@ -7,7 +7,7 @@ public class MockFixtureProvider(IOptions<MockSettings> settings, TimeProvider t
 {
     private readonly MockSettings _settings = settings.Value;
 
-    public string Source => "Mock";
+    public string Source => "mock";
 
     public Task<IReadOnlyList<ProviderFixture>> GetFixturesAsync(
         CancellationToken cancellationToken = default

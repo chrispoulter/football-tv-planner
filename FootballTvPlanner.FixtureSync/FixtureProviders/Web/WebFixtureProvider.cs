@@ -16,7 +16,7 @@ public partial class WebFixtureProvider(
 
     private readonly WebSettings _settings = settings.Value;
 
-    public string Source => "Web";
+    public string Source => "web";
 
     public async Task<IReadOnlyList<ProviderFixture>> GetFixturesAsync(
         CancellationToken cancellationToken = default
