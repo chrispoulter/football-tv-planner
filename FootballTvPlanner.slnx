@@ -12,6 +12,7 @@
     <File Path=".gitattributes" />
     <File Path=".github/workflows/ci.yml" />
     <File Path=".gitignore" />
+    <File Path=".nvmrc" />
     <File Path="aspire.config.json" />
     <File Path="docker-compose.yml" />
     <File Path="global.json" />
