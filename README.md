@@ -14,7 +14,7 @@ A full-stack app for browsing football on UK TV and streaming services and addin
 
 | Project                              | Description                                                                                                     |
 | ------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
-| `FootballTvPlanner.Server`           | .NET 10 minimal API with Identity cookie auth, EF Core and Scalar at `/scalar`. Also serves the built client.   |
+| `FootballTvPlanner.Server`           | .NET 11 minimal API with Identity cookie auth, EF Core and Scalar at `/scalar`. Also serves the built client.   |
 | `FootballTvPlanner.FixtureSync`      | Console job that pulls fixtures from a provider into the `fixtures` table, then exits. Run it on a schedule.    |
 | `FootballTvPlanner.Data`             | EF Core DbContext, entities and migrations, shared by the server, the fixture sync and the migration service.   |
 | `FootballTvPlanner.MigrationService` | Console job that applies pending EF Core migrations to the database, then exits. Runs before the server starts. |
@@ -26,8 +26,8 @@ A full-stack app for browsing football on UK TV and streaming services and addin
 
 ### Prerequisites
 
-- .NET SDK 10 (see `global.json`)
-- Node.js 26
+- .NET SDK 11 (see `global.json`)
+- Node.js 26 (see `.nvmrc`; run `nvm use` from the repository root on macOS or Linux if using nvm)
 - Docker, which Aspire uses to run PostgreSQL and Mailpit
 
 ### Run the app
