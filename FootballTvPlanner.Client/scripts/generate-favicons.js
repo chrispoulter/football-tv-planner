@@ -1,10 +1,29 @@
-import { readFileSync, writeFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { join, resolve } from 'node:path';
 import sharp from 'sharp';
+import png2icons from 'png2icons';
 
-const root = resolve(import.meta.dirname, '..');
-const input = resolve(root, 'public/icon.svg');
-const svgBuffer = readFileSync(input);
+const root = join(import.meta.dirname, '..');
+const output = join(root, 'public');
+const source = process.argv[2]
+    ? resolve(process.argv[2])
+    : join(output, 'icon.svg');
+
+console.log('Generating favicons from:', source);
+
+const png = await sharp(source)
+    .resize(512, 512, {
+        fit: 'contain',
+        background: { r: 0, g: 0, b: 0, alpha: 0 },
+    })
+    .png()
+    .toBuffer();
+
+const ico = png2icons.createICO(png, png2icons.BILINEAR, 0, true, true);
+
+if (!ico) {
+    throw new Error('Could not generate favicon.ico.');
+}
 
 const sizes = [
     { name: 'favicon-16x16.png', size: 16 },
@@ -15,60 +34,16 @@ const sizes = [
     { name: 'android-chrome-512x512.png', size: 512 },
 ];
 
-await Promise.all(
-    sizes.map(async ({ name, size }) => {
-        const out = resolve(root, 'public', name);
-        await sharp(svgBuffer).resize(size, size).png().toFile(out);
-        console.log(`Generated ${name}`);
-    })
-);
+await mkdir(output, { recursive: true });
 
-// Build favicon.ico from 16x16 and 32x32 PNGs
-const icoSizes = [16, 32];
-const pngBuffers = await Promise.all(
-    icoSizes.map((s) => sharp(svgBuffer).resize(s, s).png().toBuffer())
-);
+for (const { name, size } of sizes) {
+    const bytes =
+        size === 512
+            ? png
+            : await sharp(png).resize(size, size).png().toBuffer();
+    await writeFile(join(output, name), bytes);
+    console.log('Written:', name);
+}
 
-// Write minimal ICO: ICONDIR + ICONDIRENTRYs + image data
-const numImages = pngBuffers.length;
-const ICONDIR_SIZE = 6;
-const ICONDIRENTRY_SIZE = 16;
-const headerSize = ICONDIR_SIZE + ICONDIRENTRY_SIZE * numImages;
-
-let dataOffset = headerSize;
-const entries = pngBuffers.map((buf, i) => {
-    const size = icoSizes[i];
-    const entry = { size, buf, offset: dataOffset };
-    dataOffset += buf.length;
-    return entry;
-});
-
-const totalSize = dataOffset;
-const ico = Buffer.alloc(totalSize);
-
-// ICONDIR header
-ico.writeUInt16LE(0, 0); // reserved
-ico.writeUInt16LE(1, 2); // type: 1 = ICO
-ico.writeUInt16LE(numImages, 4);
-
-// ICONDIRENTRY for each image
-entries.forEach(({ size, buf, offset }, i) => {
-    const base = ICONDIR_SIZE + i * ICONDIRENTRY_SIZE;
-    ico.writeUInt8(size === 256 ? 0 : size, base); // width (0 = 256)
-    ico.writeUInt8(size === 256 ? 0 : size, base + 1); // height
-    ico.writeUInt8(0, base + 2); // color count
-    ico.writeUInt8(0, base + 3); // reserved
-    ico.writeUInt16LE(1, base + 4); // color planes
-    ico.writeUInt16LE(32, base + 6); // bits per pixel
-    ico.writeUInt32LE(buf.length, base + 8); // image size
-    ico.writeUInt32LE(offset, base + 12); // image offset
-});
-
-// Image data
-entries.forEach(({ buf, offset }) => {
-    buf.copy(ico, offset);
-});
-
-const icoPath = resolve(root, 'public/favicon.ico');
-writeFileSync(icoPath, ico);
-console.log('Generated favicon.ico');
+await writeFile(join(output, 'favicon.ico'), ico);
+console.log('Written: favicon.ico');
